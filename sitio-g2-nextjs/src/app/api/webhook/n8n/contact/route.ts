@@ -1,10 +1,8 @@
 import { headers } from 'next/headers';
 import { ContactSchema } from '@/lib/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
-import { fetchWithTimeout } from '@/lib/utils';
+import { sendLeadEmail } from '@/lib/contact-email';
 import { getClientIp } from '@/lib/client-ip';
-
-const N8N_TIMEOUT_MS = 10_000;
 
 export async function POST(request: Request) {
   try {
@@ -35,44 +33,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Webhook URL is server-only — never exposed to client (CLAUDE.md security-first)
-    const webhookUrl = process.env.N8N_WEBHOOK_URL;
-    if (!webhookUrl) {
-      console.error('[form] N8N_WEBHOOK_URL not configured');
-      return Response.json(
-        { error: 'Error de configuración del servidor.' },
-        { status: 500 },
-      );
-    }
-
-    // Build payload (per FORM-01 D-locked payload shape)
-    const payload = {
-      type: 'contact' as const,
-      nombre: validation.data.nombre,
-      email: validation.data.email,
-      empresa: validation.data.empresa ?? '',
-      mensaje: validation.data.mensaje,
-      timestamp: new Date().toISOString(),
-    };
-
-    // Proxy to n8n server-side (per FORM-05) con timeout de 10s
-    const n8nResponse = await fetchWithTimeout(
-      webhookUrl,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      },
-      N8N_TIMEOUT_MS,
-    );
-
-    if (!n8nResponse.ok) {
-      console.error(`[form] n8n responded ${n8nResponse.status}`);
-      return Response.json(
-        { error: 'Error al enviar. Intenta de nuevo.' },
-        { status: 500 },
-      );
-    }
+    const { nombre, email, empresa, mensaje } = validation.data;
+    await sendLeadEmail({
+      subject: `Contacto web G2: ${nombre}`,
+      replyTo: email,
+      fields: { Nombre: nombre, Correo: email, Empresa: empresa, Mensaje: `\n${mensaje}` },
+    });
 
     // Audit log — no PII stored (per FORM-06)
     const emailDomain = validation.data.email.split('@')[1] ?? 'unknown';

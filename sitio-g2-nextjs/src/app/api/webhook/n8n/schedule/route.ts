@@ -1,10 +1,8 @@
 import { headers } from 'next/headers';
 import { ScheduleSchema } from '@/lib/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
-import { fetchWithTimeout } from '@/lib/utils';
+import { sendLeadEmail } from '@/lib/contact-email';
 import { getClientIp } from '@/lib/client-ip';
-
-const N8N_TIMEOUT_MS = 10_000;
 
 export async function POST(request: Request) {
   try {
@@ -35,45 +33,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Webhook URL is server-only — never exposed to client (CLAUDE.md security-first)
-    const webhookUrl = process.env.N8N_WEBHOOK_URL;
-    if (!webhookUrl) {
-      console.error('[form] N8N_WEBHOOK_URL not configured');
-      return Response.json(
-        { error: 'Error de configuración del servidor.' },
-        { status: 500 },
-      );
-    }
-
-    // Build payload (per FORM-02 D-locked payload shape)
-    const payload = {
-      type: 'scheduling' as const,
-      nombre: validation.data.nombre,
-      email: validation.data.email,
-      telefono: validation.data.telefono,
-      fecha: validation.data.fecha,
-      hora: validation.data.hora,
-      timestamp: new Date().toISOString(),
-    };
-
-    // Proxy to n8n server-side (per FORM-05) con timeout de 10s
-    const n8nResponse = await fetchWithTimeout(
-      webhookUrl,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      },
-      N8N_TIMEOUT_MS,
-    );
-
-    if (!n8nResponse.ok) {
-      console.error(`[form] n8n responded ${n8nResponse.status}`);
-      return Response.json(
-        { error: 'Error al agendar. Intenta de nuevo.' },
-        { status: 500 },
-      );
-    }
+    const { nombre, email, telefono, fecha, hora } = validation.data;
+    await sendLeadEmail({
+      subject: `Solicitud de llamada G2: ${nombre}, ${fecha} ${hora}`,
+      replyTo: email,
+      fields: { Nombre: nombre, Correo: email, Teléfono: telefono, Fecha: fecha, Hora: hora },
+    });
 
     // Audit log — no PII stored (per FORM-06)
     const emailDomain = validation.data.email.split('@')[1] ?? 'unknown';

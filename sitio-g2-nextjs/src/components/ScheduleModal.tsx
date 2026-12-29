@@ -128,7 +128,7 @@ export const ScheduleModal = ({ isOpen, onClose }: ScheduleModalProps) => {
             });
 
             if (response.ok) {
-                toast.success("¡Agendado exitosamente!");
+                toast.success("¡Solicitud enviada! Te confirmaremos la cita por correo.");
                 localStorage.setItem(COOLDOWN_KEY, Date.now().toString());
                 onClose();
             } else {
@@ -282,7 +282,7 @@ export const ScheduleModal = ({ isOpen, onClose }: ScheduleModalProps) => {
                                 </div>
                                 <Button type="submit" disabled={loading}
                                     className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white px-8 h-12 rounded-xl font-bold transition-all duration-300">
-                                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Confirmar Cita"}
+                                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Solicitar cita"}
                                 </Button>
                             </div>
                         </form>

@@ -1,0 +1,29 @@
+name: CI web_g2
+
+# Solo comprueba que el sitio compila. La publicación la hace el servidor (CT 110),
+# que consulta main cada 5 minutos y prueba cada versión antes de cambiarla.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: sitio-g2-nextjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=critical
+      - run: npm run build

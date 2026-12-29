@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function PoliticaCookies() {
-  const lastUpdated = '2026-08-27';
+  const lastUpdated = '2026-12-29';
 
   return (
     <main className="min-h-screen bg-white px-4 py-12 sm:px-6 lg:px-8">
@@ -111,7 +111,7 @@ export default function PoliticaCookies() {
         <section id="contacto" className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">6. Contacto</h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            Si tienes preguntas sobre el uso de cookies en nuestro sitio, escríbenos a <a href="mailto:privacidad@g2intelligence.co" className="text-blue-600 hover:underline">privacidad@g2intelligence.co</a>. Para más información sobre el tratamiento de tus datos personales, consulta nuestra <a href="/politica-privacidad" className="text-blue-600 hover:underline">Política de Privacidad</a>.
+            Si tienes preguntas sobre el uso de cookies en nuestro sitio, escríbenos a <a href="mailto:hola@g2intelligence.co" className="text-blue-600 hover:underline">hola@g2intelligence.co</a>. Para más información sobre el tratamiento de tus datos personales, consulta nuestra <a href="/politica-privacidad" className="text-blue-600 hover:underline">Política de Privacidad</a>.
           </p>
         </section>
 

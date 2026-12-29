@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function TerminosServicio() {
-  const lastUpdated = '2026-08-27';
+  const lastUpdated = '2026-12-29';
 
   return (
     <main className="min-h-screen bg-white px-4 py-12 sm:px-6 lg:px-8">
@@ -119,7 +119,7 @@ export default function TerminosServicio() {
         <section id="comunicaciones" className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Comunicaciones Comerciales</h2>
           <p className="text-gray-700 leading-relaxed">
-            Al proporcionar tus datos de contacto, podrás recibir comunicaciones comerciales si otorgas tu autorización previa, conforme a la <strong>Ley 2300 de 2023</strong>. En cualquier momento puedes solicitar la suspensión de estos envíos mediante el mecanismo de baja incluido en cada comunicación o escribiendo a <a href="mailto:privacidad@g2intelligence.co" className="text-blue-600 hover:underline">privacidad@g2intelligence.co</a>. Consulta nuestra <a href="/politica-privacidad" className="text-blue-600 hover:underline">Política de Privacidad</a>.
+            Al proporcionar tus datos de contacto, podrás recibir comunicaciones comerciales si otorgas tu autorización previa, conforme a la <strong>Ley 2300 de 2023</strong>. En cualquier momento puedes solicitar la suspensión de estos envíos mediante el mecanismo de baja incluido en cada comunicación o escribiendo a <a href="mailto:hola@g2intelligence.co" className="text-blue-600 hover:underline">hola@g2intelligence.co</a>. Consulta nuestra <a href="/politica-privacidad" className="text-blue-600 hover:underline">Política de Privacidad</a>.
           </p>
         </section>
 

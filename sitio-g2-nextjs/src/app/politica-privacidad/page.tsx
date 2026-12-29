@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function PoliticaPrivacidad() {
-  const lastUpdated = '2026-08-27';
+  const lastUpdated = '2026-12-29';
 
   return (
     <main className="min-h-screen bg-white px-4 py-12 sm:px-6 lg:px-8">
@@ -219,7 +219,7 @@ export default function PoliticaPrivacidad() {
             <li><strong>Registro:</strong> Mantendremos registro de los incidentes y de las acciones adelantadas</li>
           </ul>
           <p className="text-gray-700 leading-relaxed">
-            Si detectas una posible vulneración que involucre tus datos, escríbenos de inmediato a <a href="mailto:privacidad@g2intelligence.co" className="text-blue-600 hover:underline">privacidad@g2intelligence.co</a>.
+            Si detectas una posible vulneración que involucre tus datos, escríbenos de inmediato a <a href="mailto:hola@g2intelligence.co" className="text-blue-600 hover:underline">hola@g2intelligence.co</a>.
           </p>
         </section>
 
@@ -262,7 +262,7 @@ export default function PoliticaPrivacidad() {
           </div>
 
           <p className="text-gray-700 leading-relaxed bg-yellow-50 p-4 rounded-lg">
-            <strong>¿Cómo ejercer tus derechos?</strong> Contacta a nuestro Encargado de Tratamiento de Datos enviando un correo a <strong>privacidad@g2intelligence.co</strong> con:
+            <strong>¿Cómo ejercer tus derechos?</strong> Contacta a nuestro Encargado de Tratamiento de Datos enviando un correo a <strong>hola@g2intelligence.co</strong> con:
             <ul className="mt-2 ml-6 list-disc text-gray-700">
               <li>Tu nombre completo y cédula</li>
               <li>Descripción clara del derecho que quieres ejercer</li>
@@ -282,7 +282,7 @@ export default function PoliticaPrivacidad() {
             <li><strong>Mecanismo de baja (opt-out):</strong> Toda comunicación comercial incluye un mecanismo sencillo y gratuito para solicitar la suspensión de envíos (por ejemplo, responder "BAJA" o "NO" en WhatsApp/SMS, o el enlace de cancelación en correos electrónicos)</li>
             <li><strong>Registro de Números Excluidos (RNE):</strong> Respetamos el Registro de Números Excluidos administrado por la CRC y no enviamos comunicaciones comerciales a números inscritos en el mismo</li>
             <li><strong>Horarios y frecuencia:</strong> Realizamos contactos dentro de los horarios y con la periodicidad permitidos por la normativa vigente</li>
-            <li><strong>Revocación:</strong> Puedes revocar tu autorización para recibir comunicaciones comerciales en cualquier momento, sin costo alguno, usando los mecanismos indicados o escribiendo a <a href="mailto:privacidad@g2intelligence.co" className="text-blue-600 hover:underline">privacidad@g2intelligence.co</a></li>
+            <li><strong>Revocación:</strong> Puedes revocar tu autorización para recibir comunicaciones comerciales en cualquier momento, sin costo alguno, usando los mecanismos indicados o escribiendo a <a href="mailto:hola@g2intelligence.co" className="text-blue-600 hover:underline">hola@g2intelligence.co</a></li>
           </ul>
           <p className="text-gray-700 leading-relaxed">
             Las comunicaciones necesarias para la prestación del servicio (confirmaciones, avisos de facturación, soporte) no se consideran comerciales y pueden enviarse sin perjuicio de tu autorización publicitaria.
@@ -366,7 +366,7 @@ export default function PoliticaPrivacidad() {
         <section id="menores" className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">13. Menores de Edad</h2>
           <p className="text-gray-700 leading-relaxed">
-            Nuestros Servicios no están dirigidos a menores de 18 años. No recopilamos intencionalmente datos de menores. Si descubrimos que hemos recibido información de un menor sin el consentimiento previo de sus padres o representantes legales, eliminaremos esa información de inmediato. En caso de que el tratamiento de datos de menores resulte necesario, se realizará con prevalencia de su interés superior y con la autorización del representante legal, considerando la opinión del menor según su madurez. Contacta a <strong>privacidad@g2intelligence.co</strong> si crees que hemos recopilado datos de un menor.
+            Nuestros Servicios no están dirigidos a menores de 18 años. No recopilamos intencionalmente datos de menores. Si descubrimos que hemos recibido información de un menor sin el consentimiento previo de sus padres o representantes legales, eliminaremos esa información de inmediato. En caso de que el tratamiento de datos de menores resulte necesario, se realizará con prevalencia de su interés superior y con la autorización del representante legal, considerando la opinión del menor según su madurez. Contacta a <strong>hola@g2intelligence.co</strong> si crees que hemos recopilado datos de un menor.
           </p>
         </section>
 
@@ -388,7 +388,7 @@ export default function PoliticaPrivacidad() {
               <strong>Empresa:</strong> GUIDO GARZÓN PEÑA, actuando como propietario del establecimiento de comercio G2INTELLIGENCE (NIT 94.527.160-5)
             </p>
             <p>
-              <strong>Correo Electrónico:</strong> <a href="mailto:privacidad@g2intelligence.co" className="text-blue-600 hover:underline">privacidad@g2intelligence.co</a>
+              <strong>Correo Electrónico:</strong> <a href="mailto:hola@g2intelligence.co" className="text-blue-600 hover:underline">hola@g2intelligence.co</a>
             </p>
             <p>
               <strong>Teléfono:</strong> <a href="tel:+573116783068" className="text-blue-600 hover:underline">+57 311 678 3068</a>

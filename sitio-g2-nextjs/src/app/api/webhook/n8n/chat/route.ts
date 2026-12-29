@@ -1,6 +1,18 @@
 import { fetchWithTimeout } from '@/lib/utils';
+import { checkRateLimit } from '@/lib/rate-limit';
+import { getClientIp } from '@/lib/client-ip';
 
 const N8N_TIMEOUT_MS = 30_000;
+
+// 20 mensajes por minuto y visitante: cada uno consume cuota del modelo.
+function chatLimit(request: Request): Response | null {
+  const limit = checkRateLimit(`chat:${getClientIp(request.headers)}`, 20, 60_000);
+  if (limit.allowed) return null;
+  return Response.json(
+    { error: 'Demasiados mensajes. Intenta de nuevo en un minuto.' },
+    { status: 429, headers: { 'Retry-After': String(limit.retryAfter ?? 60) } },
+  );
+}
 
 /**
  * Proxy SSE para el chat widget (@n8n/chat).
@@ -12,6 +24,9 @@ const N8N_TIMEOUT_MS = 30_000;
  * POST → reenvía el body a n8n y devuelve la respuesta JSON
  */
 export async function GET(request: Request) {
+  const blocked = chatLimit(request);
+  if (blocked) return blocked;
+
   const webhookUrl = process.env.N8N_WEBHOOK_URL;
   if (!webhookUrl) {
     return Response.json(
@@ -51,6 +66,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const blocked = chatLimit(request);
+  if (blocked) return blocked;
+
   const webhookUrl = process.env.N8N_WEBHOOK_URL;
   if (!webhookUrl) {
     return Response.json(

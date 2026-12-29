@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Roboto_Mono } from 'next/font/google';
+import { connection } from 'next/server';
 import { Toaster } from 'sonner';
 import './globals.css';
 
@@ -80,11 +81,14 @@ const organizationSchema = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Render por visita: el nonce de la CSP (src/proxy.ts) cambia en cada una.
+  await connection();
+
   return (
     <html lang="es-CO" className={`${inter.variable} ${robotoMono.variable}`}>
       <body className={`${inter.className} antialiased`}>

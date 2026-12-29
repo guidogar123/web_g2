@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import { ContactSchema } from '@/lib/schemas';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { fetchWithTimeout } from '@/lib/utils';
+import { getClientIp } from '@/lib/client-ip';
 
 const N8N_TIMEOUT_MS = 10_000;
 
@@ -10,8 +11,7 @@ export async function POST(request: Request) {
     // Extract client IP for rate limiting (per FORM-06)
     // headers() is async in Next.js 16 — must await
     const headersList = await headers();
-    const xForwardedFor = headersList.get('x-forwarded-for');
-    const ip = xForwardedFor ? xForwardedFor.split(',')[0].trim() : '127.0.0.1';
+    const ip = getClientIp(headersList);
 
     // Rate limit: 3 requests per IP per 5 minutes (per FORM-06)
     const rateLimit = checkRateLimit(ip);
